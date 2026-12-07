@@ -7,7 +7,7 @@
 <!--
   IMAGENS (todas em WebP, dentro da pasta img/ ao lado deste arquivo).
   Enquanto um arquivo não existir, a página mostra o placeholder no lugar.
-  img/hero.webp                (4:5)
+  video/hero.mp4 + img/hero-poster.webp   (vídeo do topo, recortado em 4:5 na tela)
   img/depoimento-1.webp ... depoimento-3.webp   (print de celular, 9:20)
   img/pagina-1.webp ... pagina-6.webp           (2:3)
   img/bonus-1.webp, img/bonus-2.webp            (1:1)
@@ -61,6 +61,7 @@ img{max-width:100%;display:block}
 .hero .sub{font-family:'Fredoka',sans-serif;font-weight:700;font-size:23px;line-height:1.22;text-align:center;margin-top:14px;color:var(--navy)}
 .hero .sub .g{color:var(--green)}
 .hero .img{margin:16px auto 0;width:calc(100% - 16px);aspect-ratio:4/5;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(20,66,60,.14)}
+.hero-vid{display:block;width:100%;height:100%;object-fit:cover;background:#eee3d3}
 .hero p.lead{font-size:15.5px;line-height:1.75;color:var(--gray);text-align:center;margin-top:16px}
 .pill{display:flex;justify-content:center;margin-top:22px}
 .pill span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #eadfcf;border-radius:999px;padding:8px 18px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;color:var(--green);box-shadow:0 2px 6px rgba(0,0,0,.04)}
@@ -68,7 +69,7 @@ img{max-width:100%;display:block}
 <section class="hero">
   <h1>Manual de Costura Infantil e Bebê: Iniciante ao Avançado</h1>
   <p class="sub">Tenha em um só lugar tudo o que você precisa consultar para <span class="g">COSTURAR</span> com mais segurança.</p>
-  <div class="img"><div class="media"><img src="img/hero.webp" alt="Manual de Costura Infantil e Bebê" width="800" height="1000" fetchpriority="high" decoding="async"><div class="ph">[PLACEHOLDER — IMAGEM HERO]</div></div></div>
+  <div class="img"><video class="hero-vid" src="video/hero.mp4" poster="img/hero-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Folheando o Manual de Costura Infantil e Bebê impresso"></video></div>
   <p class="lead">Um manual digital completo, ilustrado e fácil de consultar para você entender tudo sobre costura de roupinhas de bebê e criança: máquina, medidas infantis, moldes, modelagem, malhas e tecidos delicados, corte, técnicas, acabamentos seguros, ajustes e muito mais.</p>
   <div class="pill"><span>⭐ Nível iniciante ao avançado</span></div>
 </section>
