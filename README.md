@@ -17,7 +17,7 @@ A página procura estes arquivos em `img/`. Se algum não existir, aparece um pl
 | Arquivo | Onde aparece | Formato |
 |---|---|---|
 | `video/hero.mp4` + `img/hero-poster.webp` | vídeo do topo (sem som, em loop) | vertical, recortado em 4:5 na tela |
-| `depoimento-1.webp` … `depoimento-3.webp` | carrossel de depoimentos | print de celular (9:20) |
+| `depoimento-1.webp` (e `-2`, `-3`… se adicionar) | carrossel de depoimentos | print de celular (9:20) |
 | `pagina-1.webp` … `pagina-6.webp` | carrossel de páginas do manual | 2:3 |
 | `bonus-1.webp`, `bonus-2.webp` | bônus | 1:1 |
 | `mockup-oferta.webp` | seção de oferta | 3:2, fundo transparente |
@@ -31,7 +31,7 @@ python converter-para-webp.py pasta_com_suas_imagens
 
 ## Pendências
 
-- Prints reais dos depoimentos
+- Mais prints de clientes, se quiser (copie o bloco do depoimento 1 no `index.html`)
 - `[@seuinstagram]` e `[seu nome]` na pergunta "Como sei que não é golpe?"
 
 ## Publicar no GitHub Pages

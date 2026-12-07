@@ -8,7 +8,7 @@
   IMAGENS (todas em WebP, dentro da pasta img/ ao lado deste arquivo).
   Enquanto um arquivo não existir, a página mostra o placeholder no lugar.
   video/hero.mp4 + img/hero-poster.webp   (vídeo do topo, recortado em 4:5 na tela)
-  img/depoimento-1.webp ... depoimento-3.webp   (print de celular, 9:20)
+  img/depoimento-1.webp (+ depoimento-2, -3... se adicionar)   (print de celular, 9:20)
   img/pagina-1.webp ... pagina-6.webp           (2:3)
   img/bonus-1.webp, img/bonus-2.webp            (1:1)
   img/mockup-oferta.webp       (3:2, fundo transparente)
@@ -80,7 +80,7 @@ img{max-width:100%;display:block}
 .track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 0 18px;-webkit-overflow-scrolling:touch}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 22px rgba(20,66,60,.10)}
-.slide.phone{aspect-ratio:9/20.3}
+.slide.phone{aspect-ratio:9/20}
 .slide.pg{aspect-ratio:2/3}
 .nav{position:absolute;top:calc(50% - 9px);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(20,66,60,.3);z-index:2}
 .nav.prev{left:8px}.nav.next{right:8px}
@@ -95,9 +95,8 @@ img{max-width:100%;display:block}
   <h2 class="h2 c">O que estão dizendo sobre o Manual de Costura</h2>
   <div class="car" data-car>
     <div class="track">
-      <div class="slide phone"><div class="media"><img src="img/depoimento-1.webp" alt="Depoimento de cliente 1" width="720" height="1624" loading="lazy" decoding="async"><div class="ph">[PLACEHOLDER — CARROSSEL<br>DEPOIMENTO 1]<div class="bubble">Gente, eu costurava body pra minha filha e a gola sempre ficava frouxa. Abri o manual, vi a parte da ribana e quanto reduzir. Primeira gola que ficou certinha!! 😍</div><small>Modelo de formato: troque pelo print real</small></div></div></div>
-      <div class="slide phone"><div class="media"><img src="img/depoimento-2.webp" alt="Depoimento de cliente 2" width="720" height="1624" loading="lazy" decoding="async"><div class="ph">[PLACEHOLDER — CARROSSEL<br>DEPOIMENTO 2]<div class="bubble">Comprei porque faço roupinha pra vender e vivia esquecendo a tabela de medidas por idade. Agora deixo o PDF aberto no celular do lado da máquina. Salvou demais.</div><small>Modelo de formato: troque pelo print real</small></div></div></div>
-      <div class="slide phone"><div class="media"><img src="img/depoimento-3.webp" alt="Depoimento de cliente 3" width="720" height="1624" loading="lazy" decoding="async"><div class="ph">[PLACEHOLDER — CARROSSEL<br>DEPOIMENTO 3]<div class="bubble">Eu nunca tinha costurado malha na vida. Fiquei com medo de estragar o tecido do enxoval, mas o capítulo de pontos pra malha explica tudo com foto. Já fiz 3 macaquinhos pro meu neto ❤️</div><small>Modelo de formato: troque pelo print real</small></div></div></div>
+      <div class="slide phone"><div class="media"><img src="img/depoimento-1.webp" alt="Print de conversa no WhatsApp com cliente agradecendo pelo manual" width="720" height="1600" loading="lazy" decoding="async"><div class="ph">[PLACEHOLDER — DEPOIMENTO 1]</div></div></div>
+      <!-- Para adicionar mais depoimentos, copie o bloco acima e troque para img/depoimento-2.webp, depoimento-3.webp... -->
     </div>
     <button class="nav prev" aria-label="Anterior">‹</button>
     <button class="nav next" aria-label="Próximo">›</button>
@@ -412,6 +411,7 @@ footer b{color:#fff;font-weight:700}
 
   document.querySelectorAll('[data-car]').forEach(c=>{
     const tr=c.querySelector('.track');
+    if(tr.querySelectorAll('.slide').length<2){c.querySelectorAll('.nav').forEach(n=>n.remove());const h=c.nextElementSibling;if(h&&h.classList.contains('hint'))h.remove();return;}
     const step=()=>{const s=tr.querySelector('.slide');return s?s.getBoundingClientRect().width+14:tr.clientWidth};
     c.querySelector('.prev').addEventListener('click',()=>tr.scrollBy({left:-step(),behavior:'smooth'}));
     c.querySelector('.next').addEventListener('click',()=>tr.scrollBy({left:step(),behavior:'smooth'}));
