@@ -33,7 +33,6 @@ python converter-para-webp.py pasta_com_suas_imagens
 
 - Imagem do topo (`img/hero.webp`)
 - Prints reais dos depoimentos
-- Link do checkout da Hotmart no botão "Quero acessar agora" (hoje aponta para `#oferta`)
 - `[@seuinstagram]` e `[seu nome]` na pergunta "Como sei que não é golpe?"
 
 ## Publicar no GitHub Pages
